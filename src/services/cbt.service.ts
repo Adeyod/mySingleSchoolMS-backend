@@ -76,7 +76,8 @@ const termCbtAssessmentDocumentCreation = async (
       const exists = await CbtExam.findOne({
         term,
         level: assessment_doc.level,
-        assessment_type: assessment_doc.assessment_type,
+        assessment_type: assessment_doc.assessment_type.toLowerCase(),
+        academic_session_id: academicSessionExist._id,
       });
 
       if (exists) {
@@ -437,7 +438,7 @@ const termClassCbtAssessmentTimetableCreation = async (
       class_id: classExist._id,
       academic_session_id: academicSessionExist._id,
       term: term,
-      assessment_type: cbtExamExist.assessment_type,
+      assessment_type: cbtExamExist.assessment_type, //CHANGE THIS TO ASSESSMENT TYPE SENT FROM FRONTEND
     });
 
     if (timetableExist) {
@@ -446,6 +447,8 @@ const termClassCbtAssessmentTimetableCreation = async (
         400
       );
     }
+
+    // Jss 1a already have first test timetable for first_term.
 
     const schoolCutoffTimeExist = await CbtCutoff.findOne();
 

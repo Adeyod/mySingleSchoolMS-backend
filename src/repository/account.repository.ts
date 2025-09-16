@@ -79,6 +79,8 @@ const creditStudentAccount = async (payload: CreditAccountPayloadType) => {
 
       await newTransaction.save();
 
+      // check if student is owing and process payment here
+
       return newTransaction;
     }
   } catch (error) {
