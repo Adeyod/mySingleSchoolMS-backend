@@ -82,7 +82,7 @@ const termCbtAssessmentDocumentCreation = async (
 
       if (exists) {
         throw new AppError(
-          `Assessment type "${assessment_doc.assessment_type}" already exists for level "${assessment_doc.level}" in ${term}.`,
+          `Assessment type ${assessment_doc.assessment_type} already exists for level ${assessment_doc.level} in ${term}.`,
           400
         );
       }
@@ -322,6 +322,8 @@ const termClassCbtAssessmentTimetableCreation = async (
       userRole,
       term,
       timetable,
+      level,
+      assessment_type,
     } = payload;
 
     const classId = Object(class_id);
@@ -409,6 +411,10 @@ const termClassCbtAssessmentTimetableCreation = async (
       throw new AppError('Class does not exist.', 404);
     }
 
+    if (classExist.level.trim().toLowerCase() !== level.trim().toLowerCase()) {
+      throw new AppError('Invalid level.', 400);
+    }
+
     const classEnrolmentExist = await ClassEnrolment.findOne({
       academic_session_id: academicSessionExist._id,
       class: classExist._id,
@@ -421,9 +427,33 @@ const termClassCbtAssessmentTimetableCreation = async (
       );
     }
 
+    const classResultSetting = await ResultSetting.findOne({
+      level: classExist.level,
+    });
+
+    if (!classResultSetting) {
+      throw new AppError(
+        'This class does not have result settings. Please create one to proceed.',
+        404
+      );
+    }
+
+    const compoments = classResultSetting.components.map((a) => a.name);
+    const exam_component_name =
+      classResultSetting.exam_components.component.map((b) => b.name);
+
+    const savedAssessmentTypes = [...compoments, ...exam_component_name].map(
+      (item) => item.toLowerCase()
+    );
+
+    if (!savedAssessmentTypes.includes(assessment_type.toLowerCase())) {
+      throw new AppError('Invalid assessment type.', 400);
+    }
+
     const cbtExamExist = await CbtExam.findOne({
       academic_session_id: academicSessionExist._id,
       term: term,
+      assessment_type: assessment_type,
       is_active: true,
     });
 
@@ -438,7 +468,7 @@ const termClassCbtAssessmentTimetableCreation = async (
       class_id: classExist._id,
       academic_session_id: academicSessionExist._id,
       term: term,
-      assessment_type: cbtExamExist.assessment_type, //CHANGE THIS TO ASSESSMENT TYPE SENT FROM FRONTEND
+      assessment_type: cbtExamExist.assessment_type,
     });
 
     if (timetableExist) {
@@ -447,8 +477,6 @@ const termClassCbtAssessmentTimetableCreation = async (
         400
       );
     }
-
-    // Jss 1a already have first test timetable for first_term.
 
     const schoolCutoffTimeExist = await CbtCutoff.findOne();
 

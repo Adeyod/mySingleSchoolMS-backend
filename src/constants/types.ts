@@ -2464,10 +2464,9 @@ type GetClassCbtAssessmentTimetablePayloadType = {
 };
 
 type ClassCbtAssessmentTimetablePayloadType = {
-  // exam_id: string;
-
+  level: string;
   userRole: string;
-  // assessment_type: string;
+  assessment_type: string;
   academic_session_id: string;
   class_id: string;
   user_id: mongoose.Types.ObjectId;

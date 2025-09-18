@@ -314,7 +314,7 @@ const createTermClassCbtAssessmentTimetable = catchErrors(async (req, res) => {
   const start = Date.now();
 
   const { academic_session_id, class_id } = req.params;
-  const { term, timetable_array } = req.body;
+  const { term, timetable_array, level, assessment_type } = req.body;
 
   const user_id = req.user?.userId;
   const userRole = req.user?.userRole;
@@ -327,6 +327,8 @@ const createTermClassCbtAssessmentTimetable = catchErrors(async (req, res) => {
     academic_session_id,
     class_id,
     term,
+    level,
+    assessment_type
   };
 
   const missingField = Object.entries(requiredFields).find(
@@ -353,6 +355,8 @@ const createTermClassCbtAssessmentTimetable = catchErrors(async (req, res) => {
     timetable: validateTimetableArray.value,
     user_id,
     userRole,
+    level,
+    assessment_type
   };
 
   const result = await termClassCbtAssessmentTimetableCreation(payload);
