@@ -86,6 +86,25 @@ const termCbtAssessmentDocumentCreation = async (
           400
         );
       }
+
+      const updateDocument = await CbtExam.findOneAndUpdate(
+        {
+          term,
+          level: assessment_doc.level,
+          academic_session_id: academicSessionExist._id,
+          is_active: true,
+        },
+        {
+          is_active: false,
+        }
+      );
+
+      if (!updateDocument) {
+        throw new AppError(
+          `Unable to invalidate CBT exam document for ${assessment_doc.level}.`,
+          400
+        );
+      }
     }
 
     const createDocs = await CbtExam.insertMany(
@@ -595,6 +614,7 @@ const termClassCbtAssessmentTimetableCreation = async (
       class_id: classExist._id,
       academic_session_id: academicSessionExist._id,
       term: term,
+      is_active: true,
       assessment_type: cbtExamExist.assessment_type,
       scheduled_subjects: timetable,
     });
