@@ -292,6 +292,7 @@ const fetchTermClassCbtAssessmentTimetable = async (
       class_id: classExist._id,
       academic_session_id: academicSessionExist._id,
       term: term,
+      is_active: true,
     }).populate('scheduled_subjects.subject_id');
 
     if (!timetableExists) {
@@ -478,6 +479,24 @@ const termClassCbtAssessmentTimetableCreation = async (
         `${classExist.name} already have ${timetableExist.assessment_type} timetable for ${term}.`,
         400
       );
+    }
+
+    // To enable us to fetch a single timetable in a term. So we have to rely on a single active timetable per term.
+    const activeTimetableExist = await ClassExamTimetable.findOneAndUpdate(
+      {
+        class_id: classExist._id,
+        academic_session_id: academicSessionExist._id,
+        term: term,
+        is_active: true,
+      },
+      {
+        is_active: false,
+      },
+      { new: true }
+    );
+
+    if (!activeTimetableExist) {
+      throw new AppError('Unable to invalidate previous timetable.', 400);
     }
 
     const schoolCutoffTimeExist = await CbtCutoff.findOne();

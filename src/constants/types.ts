@@ -2489,6 +2489,7 @@ type ClassCbtAssessmentTimetableDocument = Document & {
   academic_session_id: mongoose.Types.ObjectId;
   class_id: mongoose.Types.ObjectId;
   term: string;
+  is_active: boolean;
   assessment_type: string;
   scheduled_subjects: SingleSubjectTimetableDocument[];
 };

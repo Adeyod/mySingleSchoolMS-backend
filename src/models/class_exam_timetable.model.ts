@@ -51,6 +51,7 @@ const classExamTimetableSchema =
         ref: 'CbtExam',
         required: true,
       },
+      is_active: { type: Boolean, default: false },
       academic_session_id: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Session',
