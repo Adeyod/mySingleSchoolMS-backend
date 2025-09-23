@@ -453,10 +453,11 @@ const termClassCbtAssessmentTimetableCreation = async (
     const cbtExamExist = await CbtExam.findOne({
       academic_session_id: academicSessionExist._id,
       term: term,
-      assessment_type: assessment_type,
+      assessment_type: assessment_type.toLowerCase(),
       is_active: true,
     });
 
+    console.log('cbtExamExist:', cbtExamExist);
     if (!cbtExamExist) {
       throw new AppError(
         `Reach out to the school management to initialize processes before continuing.`,
