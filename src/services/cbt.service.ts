@@ -112,6 +112,7 @@ const termCbtAssessmentDocumentCreation = async (
   }
 };
 
+// I NEED TO CHANGE THIS TO FETCH ALL TERM CBT ASSESSMENT DOCUMENTS
 const fetchTermCbtAssessmentDocument = async (
   payload: CbtAssessmentDocumentPayload
 ) => {
@@ -654,6 +655,7 @@ const objQestionSetting = async (
       term,
       subject_id,
       teacher_id,
+      assessment_type,
     } = payload;
 
     const classId = Object(class_id);
@@ -728,6 +730,7 @@ const objQestionSetting = async (
     const examDocExist = await CbtExam.findOne({
       academic_session_id: academicSessionExist._id,
       term: term,
+      assessment_type: assessment_type.toLowerCase(),
       is_active: true,
     });
 

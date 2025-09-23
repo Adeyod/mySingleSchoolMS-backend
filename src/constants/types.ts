@@ -2390,7 +2390,7 @@ type SubjectObjQuestionDocumentCreationType = {
   questions_array: ObjQuestionType[];
   term: string;
   subject_id: string;
-  // assessment_type: string;
+  assessment_type: string;
 };
 
 type CbtAssessmentInputFieldsType = {

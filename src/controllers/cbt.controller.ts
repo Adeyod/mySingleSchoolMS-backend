@@ -328,7 +328,7 @@ const createTermClassCbtAssessmentTimetable = catchErrors(async (req, res) => {
     class_id,
     term,
     level,
-    assessment_type
+    assessment_type,
   };
 
   const missingField = Object.entries(requiredFields).find(
@@ -356,7 +356,7 @@ const createTermClassCbtAssessmentTimetable = catchErrors(async (req, res) => {
     user_id,
     userRole,
     level,
-    assessment_type
+    assessment_type,
   };
 
   const result = await termClassCbtAssessmentTimetableCreation(payload);
@@ -376,7 +376,7 @@ const createTermClassCbtAssessmentTimetable = catchErrors(async (req, res) => {
 const setSubjectCbtObjQuestionsForAClass = catchErrors(async (req, res) => {
   console.log('req.body:', req.body);
   const { academic_session_id, class_id } = req.params;
-  const { questions_array, term, subject_id } = req.body;
+  const { questions_array, term, subject_id, assessment_type } = req.body;
 
   if (!Array.isArray(questions_array) || questions_array.length === 0) {
     throw new AppError('Questions are required.', 400);
@@ -394,6 +394,7 @@ const setSubjectCbtObjQuestionsForAClass = catchErrors(async (req, res) => {
     questions_array,
     term,
     subject_id,
+    assessment_type,
   };
 
   const missingField = Object.entries(requiredFields).find(
@@ -422,6 +423,7 @@ const setSubjectCbtObjQuestionsForAClass = catchErrors(async (req, res) => {
     term,
     subject_id,
     teacher_id,
+    assessment_type,
   };
 
   const result = await objQestionSetting(payload);
