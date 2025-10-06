@@ -47,7 +47,7 @@ const app = express();
 
 setupGlobalErrorHandler();
 
-const port = process.env.PORT || 3100;
+const port = process.env.PORT || 5000;
 
 const httpServer = createServer(app);
 

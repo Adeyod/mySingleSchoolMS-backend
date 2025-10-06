@@ -28,24 +28,42 @@ import {
   processSubjectCumScoreUpdate,
 } from '../repository/result.repository';
 
-const redisUrl = process.env.REDIS_URL;
+// const isDocker = process.env.DOCKER_ENV === 'true';
+
+// const redisUrl = isDocker ? 'redis://redis:6379' : process.env.REDIS_HOST;
+
+// console.log('REDIS URL:', redisUrl);
+
+// if (!redisUrl) {
+//   throw new Error('REDIS_URL is not defined...');
+// }
+
+// const redisConnectionString = redisUrl.replace('redis://', '');
+
+// const [host, port] = redisConnectionString.split(':');
+
+// const redisOptions: RedisOptions = {
+//   host: host,
+//   port: parseInt(port || '6379', 10),
+//   maxRetriesPerRequest: null,
+// };
+
+const isDocker = process.env.DOCKER_ENV === 'true';
+
+// Prefer a full REDIS_URL if available, otherwise build it manually
+const redisHost = isDocker ? 'redis' : process.env.REDIS_HOST || '127.0.0.1';
+const redisPort = process.env.REDIS_PORT || '6379';
+const redisUrl = `redis://${redisHost}:${redisPort}`;
 
 console.log('REDIS URL:', redisUrl);
 
-if (!redisUrl) {
-  throw new Error('REDIS_URL is not defined...');
-}
-
-const redisConnectionString = redisUrl.replace('redis://', '');
-
-const [host, port] = redisConnectionString.split(':');
-
 const redisOptions: RedisOptions = {
-  host: host,
-  port: parseInt(port || '6379', 10),
+  host: redisHost,
+  port: parseInt(redisPort, 10),
   maxRetriesPerRequest: null,
 };
 
+console.log('Connecting to Redis using:', redisOptions);
 const connection = new Redis(redisOptions);
 
 const emailQueue = new Queue('emailQueue', { connection });
