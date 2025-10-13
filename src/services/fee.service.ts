@@ -265,6 +265,7 @@ import {
 } from '../repository/payment.repository';
 import SchoolAccount from '../models/school_account.model';
 import { maxSchoolAccountNumbers } from '../utils/code';
+import ClassLevel from '../models/class_level.model';
 
 // this is for creating school fees
 const schoolFeesCreation = async (
@@ -346,6 +347,20 @@ const schoolFeesCreation = async (
     }
 
     // console.log('activeSession:', activeSession);
+
+    const allLevels = await ClassLevel.find();
+
+    if (allLevels.length === 0) {
+      throw new AppError('Class levels not found.', 404);
+    }
+
+    if (fee_array.length < allLevels[0].class_level_array.length) {
+      throw new AppError('Please provide school fees for all levels.', 400);
+    }
+
+    if (fee_array.length > allLevels[0].class_level_array.length) {
+      throw new AppError('Please provide school fees for only 6 levels.', 400);
+    }
 
     const activeTerm = activeSession.terms.find(
       (term) => term.is_active === true

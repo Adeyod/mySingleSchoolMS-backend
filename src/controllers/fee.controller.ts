@@ -285,14 +285,6 @@ const createSchoolFees = catchErrors(async (req, res) => {
     throw new AppError('Class levels, and amounts must be provided.', 400);
   }
 
-  if (fee_array.length < 6) {
-    throw new AppError('Please provide school fees for all levels.', 400);
-  }
-
-  if (fee_array.length > 6) {
-    throw new AppError('Please provide school fees for only 6 levels.', 400);
-  }
-
   if (!receiving_acc_id) {
     throw new AppError(
       'Please choose an account number that the fee is going to be paid into.',
